@@ -116,8 +116,10 @@ class _NativeVideoCompressPageState extends State<NativeVideoCompressPage> {
                     inputPath: path!,
                     bitrate:
                         500000, // Reduced from 1,000,000 (1Mbps) to 500,000 (500kbps)
-                    videoSetting: VideoSetting
-                        .hevc, // HEVC (H.265) provides better compression at the same quality
+                    videoSetting: Platform.isIOS
+                        ? VideoSetting.h264
+                        : VideoSetting
+                              .hevc, // HEVC crashes on iOS due to native library bug
                     audioBitrate:
                         64000, // Reduced default audio bitrate from 128kbps to 64kbps
                     audioChannels: 1, // Converted to mono
